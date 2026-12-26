@@ -19,7 +19,7 @@ Your favorites and search text are saved automatically — so everything is reme
 
 ## 🛠️ Tech Stack
 
-- **React** (Vite or CRA compatible)
+- **React** with **Vite**
 - **JavaScript (ES6+)**
 - **CSS** for layout and styling
 - **LocalStorage API** for data persistence
@@ -51,10 +51,12 @@ src/
 
 ## 🚀 Getting Started
 
+Requires **Node.js** 20.19+, 22.13+ or 24+.
+
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/receparslan42/Mini_Library.git
-cd Mini_Library
+git clone https://github.com/receparslan42/Mini-Library.git
+cd Mini-Library
 ```
 
 ### 2. Install dependencies
@@ -66,7 +68,6 @@ npm install
 ```bash
 npm run dev
 ```
-(If using Create React App, use `npm start` instead.)
 
 ---
 
@@ -83,7 +84,7 @@ You can easily redeploy by connecting your GitHub repo to Vercel and pushing upd
 
 Here’s what the app looks like:
 
-![Mini Library Screenshot](https://github.com/receparslan42/Mini_Library/blob/main/preview.png)
+![Mini Library Screenshot](https://github.com/receparslan42/Mini-Library/blob/main/preview.png)
 
 ---
 

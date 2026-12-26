@@ -1,25 +1,44 @@
-import React, { useState, useEffect } from "react";
-import SearchBar from "./componenets/SearchBar";
-import CategoryFilter from "./componenets/CategoryFilter";
-import BookList from "./componenets/BookList";
-import FavoritePanel from "./componenets/FavoritePanel";
-import "./index.css";
+import { useState, useEffect } from "react";
+import SearchBar from "./components/SearchBar";
+import CategoryFilter from "./components/CategoryFilter";
+import BookList from "./components/BookList";
+import FavoritePanel from "./components/FavoritePanel";
 import './App.css'
 
-function App() {
-  const booksData = [
-    { id: 1, title: "React'a Giriş", author: "D. Usta", category: "Web" },
-    { id: 2, title: "İleri JavaScript", author: "S. Kılıç", category: "Web" },
-    { id: 3, title: "Veri Yapıları", author: "A. Demir", category: "CS" },
-    { id: 4, title: "Algoritmalar", author: "E. Kaya", category: "CS" },
-    { id: 5, title: "UI/UX Temelleri", author: "N. Akın", category: "Design" },
-  ];
+const booksData = [
+  { id: 1, title: "Intro to React", author: "D. Usta", category: "Web" },
+  { id: 2, title: "Advanced JavaScript", author: "S. Kılıç", category: "Web" },
+  { id: 3, title: "Data Structures", author: "A. Demir", category: "CS" },
+  { id: 4, title: "Algorithms", author: "E. Kaya", category: "CS" },
+  { id: 5, title: "UI/UX Basics", author: "N. Akın", category: "Design" },
+];
 
+// Lowercases and strips Turkish diacritics so "akin" matches "Akın".
+const normalizeText = (text) =>
+  text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/ı/g, "i");
+
+// Saved entries are matched by id so old records show the current titles.
+// Unreadable data falls back to an empty list.
+const loadFavorites = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem("favorites"));
+    if (!Array.isArray(saved)) return [];
+    return saved
+      .map((f) => booksData.find((b) => b.id === f?.id))
+      .filter(Boolean);
+  } catch {
+    return [];
+  }
+};
+
+function App() {
   const [searchText, setSearchText] = useState(localStorage.getItem("searchText") || "");
   const [category, setCategory] = useState("All");
-  const [favorites, setFavorites] = useState(
-    JSON.parse(localStorage.getItem("favorites")) || []
-  );
+  const [favorites, setFavorites] = useState(loadFavorites);
 
   useEffect(() => {
     localStorage.setItem("searchText", searchText);
@@ -38,11 +57,12 @@ function App() {
     );
   };
 
+  const query = normalizeText(searchText);
   const filteredBooks = booksData
     .filter(
       (b) =>
-        b.title.toLowerCase().includes(searchText.toLowerCase()) ||
-        b.author.toLowerCase().includes(searchText.toLowerCase())
+        normalizeText(b.title).includes(query) ||
+        normalizeText(b.author).includes(query)
     )
     .filter((b) => (category === "All" ? true : b.category === category))
     .map((b) => ({

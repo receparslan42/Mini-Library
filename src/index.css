@@ -26,6 +26,7 @@ body {
 
 .search-bar {
   flex: 1;
+  min-width: 0;
   padding: 0.6rem 1rem;
   border: 1px solid #ccc;
   border-radius: 6px;
@@ -66,6 +67,7 @@ body {
   padding: 0.8rem 1rem;
   margin-bottom: 0.8rem;
   background: #fff;
+  text-align: left;
   transition: box-shadow 0.2s ease;
 }
 
@@ -145,4 +147,10 @@ body {
 .no-favorites {
   color: #888;
   font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
 }

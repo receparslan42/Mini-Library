@@ -1,6 +1,7 @@
 function CategoryFilter({ category, setCategory }) {
   return (
     <select
+      aria-label="Filter by category"
       value={category}
       onChange={(e) => setCategory(e.target.value)}
       className="category-filter"

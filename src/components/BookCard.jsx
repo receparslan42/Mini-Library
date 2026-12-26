@@ -2,9 +2,9 @@ function BookCard({ id, title, author, category, isFavorite, toggleFavorite }) {
     return (
         <div className="book-card">
             <div>
-                <h3 className="book-title">{title}</h3>
+                <h3 className="book-title" translate="no">{title}</h3>
                 <p className="book-meta">
-                    {author} • {category}
+                    <span translate="no">{author}</span> • {category}
                 </p>
             </div>
             <button

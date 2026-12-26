@@ -8,7 +8,7 @@ function FavoritePanel({ favorites, toggleFavorite }) {
                 <ul className="favorite-list">
                     {favorites.map((b) => (
                         <li key={b.id} className="favorite-item">
-                            <span>{b.title}</span>
+                            <span translate="no">{b.title}</span>
                             <button
                                 onClick={() => toggleFavorite(b.id)}
                                 className="remove-button"
